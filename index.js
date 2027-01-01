@@ -11,6 +11,22 @@ function parse(url) {
   return m ? { file: m[1] } : null;
 }
 
+async function expandShortLink(url) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': UA },
+    redirect: 'follow'
+  });
+  let finalUrl = res.url || '';
+  if (!finalUrl || finalUrl === url) {
+    const loc = res.headers.get('location');
+    if (loc) finalUrl = loc.startsWith('/') ? 'https://www.mediafire.com' + loc : loc;
+  }
+  if (!/^https?:\/\/(?:[a-z0-9-]+\.)*mediafire\.com\//i.test(finalUrl)) {
+    fail('short link tidak berhasil diarahkan ke halaman MediaFire');
+  }
+  return finalUrl;
+}
+
 function decode64(s) {
   const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   let bits = 0, n = 0, out = '';
@@ -109,13 +125,17 @@ async function walk(key, path, files, errors, seen) {
 }
 
 gopeed.events.onResolve(async (ctx) => {
-  const target = parse(ctx.req.url);
+  let inputUrl = ctx.req.url;
+  if (/^https?:\/\/(?:www\.)?mfi\.re\//i.test(inputUrl)) {
+    inputUrl = await expandShortLink(inputUrl);
+  }
+  const target = parse(inputUrl);
   if (!target) fail('format link tidak dikenali');
 
   if (target.file) {
     let info = {};
     try { info = (await api('file/get_info.php?quick_key=' + target.file)).file_info; } catch (e) { gopeed.logger.warn(e.message); }
-    let fromUrl = (ctx.req.url.match(/\/(?:file|file_premium)\/[a-z0-9]+\/([^/?#]+)/i) || [])[1];
+    let fromUrl = (inputUrl.match(/\/(?:file|file_premium)\/[a-z0-9]+\/([^/?#]+)/i) || [])[1];
     try { fromUrl = fromUrl && decodeURIComponent(fromUrl.replace(/\+/g, ' ')); } catch (e) {}
     const file = await toFile(target.file, info.filename || fromUrl || target.file, info.size, '');
     ctx.res = { name: '', files: [file] };
