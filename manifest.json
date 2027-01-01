@@ -4,7 +4,7 @@
   "title": "MediaFire Plus",
   "description": "Download MediaFire files and folders, including nested subfolders and mfi.re short links.",
   "icon": "icon.svg",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "homepage": "https://github.com/annnaelena69-cmd/gopeed-mediafire-plus",
   "scripts": [
     {
