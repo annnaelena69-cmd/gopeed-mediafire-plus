@@ -7,8 +7,19 @@
   "scripts": [
     {
       "event": "onResolve",
-      "match": { "urls": ["*://mediafire.com/*", "*://www.mediafire.com/*", "*://m.mediafire.com/*", "*://app.mediafire.com/*", "*://mfi.re/*"] },
+      "match": {
+        "urls": [
+          "*://mediafire.com/*",
+          "*://www.mediafire.com/*",
+          "*://m.mediafire.com/*",
+          "*://app.mediafire.com/*",
+          "*://mfi.re/*"
+        ]
+      },
       "entry": "index.js"
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/annnaelena69-cmd/gopeed-mediafire-plus"
+  }
 }
