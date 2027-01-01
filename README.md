@@ -1,12 +1,13 @@
 # MediaFire Plus | Gopeed Extension
 
-A MediaFire link resolver for **Gopeed**. Paste a supported MediaFire file or folder link into Gopeed and let MediaFire Plus prepare the downloadable items.
+A MediaFire link resolver for **Gopeed**. Paste a supported MediaFire file, folder, or `mfi.re` short link into Gopeed and let MediaFire Plus prepare the downloadable items.
 
 ## What it can do
 
 | Feature | Details |
 |---|---|
 | **Direct file resolving** | Finds the direct download URL for supported MediaFire file links. |
+| **Short-link redirect** | Follows supported `mfi.re` links to their original MediaFire page before parsing. |
 | **Folder scanning** | Reads the contents of a MediaFire folder. |
 | **Nested folders** | Recursively scans subfolders, not just the top-level folder. |
 | **Folder structure** | Keeps subfolder paths when preparing the files for Gopeed. |
@@ -18,15 +19,15 @@ A MediaFire link resolver for **Gopeed**. Paste a supported MediaFire file or fo
 
 ## Link support
 
-The manifest listens for links on these hosts:
+The extension listens for links on these hosts:
 
 - `mediafire.com`
 - `www.mediafire.com`
 - `m.mediafire.com`
 - `app.mediafire.com`
-- `mfi.re`
+- `mfi.re` (redirected to the original MediaFire page before parsing)
 
-The resolver recognizes supported file and folder URL patterns, including common file paths and folder links. Not every possible MediaFire URL format is guaranteed to work.
+It recognizes supported MediaFire file and folder URL patterns. Not every possible URL format is guaranteed to work.
 
 ## Install
 
@@ -40,9 +41,9 @@ The resolver recognizes supported file and folder URL patterns, including common
 
 **For one file**
 
-1. Copy its supported MediaFire link.
+1. Copy a supported MediaFire file link or an `mfi.re` short link.
 2. Paste the link into Gopeed.
-3. MediaFire Plus attempts to resolve the direct download URL and returns the file to Gopeed.
+3. MediaFire Plus resolves the short link when needed, then attempts to find the direct download URL.
 
 **For a folder**
 
@@ -57,20 +58,22 @@ The resolver recognizes supported file and folder URL patterns, including common
 - Empty or private folders may not return downloadable files.
 - MediaFire can block or rate-limit requests (for example, HTTP 403 or 429).
 - Browser verification or CAPTCHA challenges can prevent automatic link resolution.
+- Short-link support depends on the redirect response being accessible to Gopeed.
 - Files that fail individually are reported in the Gopeed log; if all files fail, the folder task cannot be created.
 - The extension depends on MediaFire's current page and API responses, which may change.
 
 ## Project files
 
-- `manifest.json` — extension name, author, version, icon, and URL matching rules.
-- `index.js` — link parsing, MediaFire API requests, folder traversal, and direct-link extraction.
+- `manifest.json` — extension metadata and URL matching rules.
+- `index.js` — link parsing, short-link redirect, MediaFire API requests, folder traversal, and direct-link extraction.
 - `icon.svg` — MediaFire Plus icon.
 
 ## Credits
 
 **MediaFire Plus**  
 Author: [annnaelena69-cmd](https://github.com/annnaelena69-cmd)  
-Source: [GitHub repository](https://github.com/annnaelena69-cmd/gopeed-mediafire-plus)
+Source: [GitHub repository](https://github.com/annnaelena69-cmd/gopeed-mediafire-plus)  
+Version: **1.0.2**
 
 ---
 
