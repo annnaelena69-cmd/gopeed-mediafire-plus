@@ -1,0 +1,14 @@
+{
+  "name": "mediafire-plus",
+  "author": "custom",
+  "title": "MediaFire Plus",
+  "description": "Link file dan folder MediaFire (termasuk subfolder)",
+  "version": "1.0.0",
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": { "urls": ["*://mediafire.com/*", "*://www.mediafire.com/*", "*://m.mediafire.com/*", "*://app.mediafire.com/*", "*://mfi.re/*"] },
+      "entry": "index.js"
+    }
+  ]
+}
