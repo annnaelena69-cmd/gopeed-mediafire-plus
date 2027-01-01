@@ -1,9 +1,11 @@
 {
   "name": "mediafire-plus",
-  "author": "custom",
+  "author": "annnaelena69-cmd",
   "title": "MediaFire Plus",
   "description": "Link file dan folder MediaFire (termasuk subfolder)",
-  "version": "1.0.0",
+  "icon": "icon.svg",
+  "version": "1.0.1",
+  "homepage": "https://github.com/annnaelena69-cmd/gopeed-mediafire-plus",
   "scripts": [
     {
       "event": "onResolve",
